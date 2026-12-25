@@ -58,6 +58,12 @@ nav{display:flex;gap:22px}nav a{color:var(--ink);text-decoration:none;padding-bl
 .applist b{display:block;font-size:1.1rem}.applist a:hover b{text-decoration:underline}
 .applist img{border-radius:15px;flex:none}
 
+.next{display:grid;grid-template-columns:140px 1fr;gap:40px;padding-block:80px 0;align-items:start}
+.next img{border-radius:32px}
+.next p{max-width:38em;margin-top:14px}
+.next .tag{margin:0 0 8px;font-weight:700;color:var(--blue)}
+.next .button{margin-top:24px}
+
 .contact{padding-block:88px}
 .contact p{margin:12px 0 22px}
 .mail{font-size:clamp(1.15rem,4.6vw,2.2rem);font-weight:700;overflow-wrap:anywhere}
@@ -69,5 +75,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;pa
   .applist{grid-template-columns:1fr 1fr}
   .how li{grid-template-columns:36px 1fr}.how li p{grid-column:2}
 }
-@media(max-width:520px){.applist{grid-template-columns:1fr}nav{gap:18px}}
+@media(max-width:600px){.next{grid-template-columns:1fr;gap:22px}.next img{width:96px;height:96px;border-radius:22px}}
+@media(max-width:520px){.applist{grid-template-columns:1fr}nav{gap:4px 16px;flex-wrap:wrap}nav a{font-size:.95rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
