@@ -1,0 +1,73 @@
+/* Colors come from the NorthPine logo: deep blue, near white and one gold star. */
+:root{--ink:#15124a;--blue:#28208c;--paper:#fff;--mist:#eeedfb;--gold:#ffc23d;--soft:#4b4878}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:24px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1{font-size:clamp(2.3rem,5.6vw,4rem);line-height:1.06;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;letter-spacing:-.02em}
+h3{font-size:1.15rem;line-height:1.3}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;z-index:9}
+.small{font-size:.95rem;color:var(--soft)}.center{text-align:center}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--ink);font-size:1.1rem}
+.brand svg{height:32px;fill:var(--blue)}
+nav{display:flex;gap:22px}nav a{color:var(--ink);text-decoration:none;padding-block:8px;font-size:1rem}nav a:hover{text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;padding-block:48px 84px}
+.lead{font-size:1.25rem;margin:22px 0 30px;max-width:32em}
+.button{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;padding:15px 24px;border-radius:10px}
+.button:hover{background:#ffd06a}
+.button+.small{margin-top:14px}
+
+.switch{display:flex;width:max-content;margin:0 auto 18px;background:var(--mist);border-radius:10px;padding:4px}
+.switch button{font:inherit;font-size:1rem;border:0;background:none;color:var(--ink);padding:9px 18px;border-radius:7px;cursor:pointer}
+.switch [aria-pressed=true]{background:var(--blue);color:#fff}
+.phone{width:280px;height:440px;margin:0 auto 14px;border:9px solid var(--ink);border-radius:34px;overflow:hidden}
+.screen{height:100%;padding:24px 20px}
+.screen[hidden]{display:none}
+/* The old site is ugly on purpose: tiny text, clashing colors. */
+.old{background:#fbf7b5;color:#222;font:10px/1.35 "Times New Roman",serif;text-align:center;padding:16px 10px}
+.old p{margin-bottom:14px}.o-title{color:#a80000;font-weight:700;font-size:12px}.o-link{color:#00c;text-decoration:underline}
+.new{background:#fffaf5;color:#3a1d0f}
+.n-name{font-size:1.55rem;font-weight:700;line-height:1.15}
+.n-open{color:#1f6b3a;font-weight:600;margin:8px 0 18px}
+.n-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.n-row span{background:#8a3b12;color:#fff;text-align:center;padding:11px 0;border-radius:9px;font-size:1rem;font-weight:600}
+.n-head{font-weight:700}
+.new ul{list-style:none;padding:0}.new li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ecdccd;font-size:1rem}
+
+.needs{background:var(--ink);color:#fff;padding-block:68px}
+.needs dl{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:32px}
+.needs dt{font-size:1.25rem;font-weight:700;color:var(--gold);margin-bottom:6px}
+
+.how{padding-block:84px}
+.how ol{padding:0;margin-top:30px;list-style:none;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:56px 1fr 1.4fr;gap:16px;padding:22px 0;border-top:1px solid #d6d4ee;align-items:baseline}
+.how li::before{content:counter(s);font-size:1.6rem;font-weight:700;color:var(--blue)}
+.own{background:var(--mist);padding:20px 24px;border-radius:12px;margin-top:14px}
+
+.apps{background:var(--mist);padding-block:76px}
+.intro{max-width:40em;margin-top:14px}
+.applist{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.applist a{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);line-height:1.35;font-size:1rem}
+.applist b{display:block;font-size:1.1rem}.applist a:hover b{text-decoration:underline}
+.applist img{border-radius:15px;flex:none}
+
+.contact{padding-block:88px}
+.contact p{margin:12px 0 22px}
+.mail{font-size:clamp(1.15rem,4.6vw,2.2rem);font-weight:700;overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;padding-block:24px 40px;font-size:.95rem;color:var(--soft)}
+
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr;gap:44px;padding-block:24px 64px}
+  .needs dl{grid-template-columns:1fr;gap:24px}
+  .applist{grid-template-columns:1fr 1fr}
+  .how li{grid-template-columns:36px 1fr}.how li p{grid-column:2}
+}
+@media(max-width:520px){.applist{grid-template-columns:1fr}nav{gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
