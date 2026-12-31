@@ -1,162 +1,90 @@
-/* Change these colors to match the shop. Keep dark text on light
-   backgrounds (or the reverse) so everyone can read it. */
-:root {
-  --main: #8a2414;      /* header, buttons, headings */
-  --accent: #ffd9a0;    /* main button */
-  --page: #fffaf3;
-  --text: #1f2730;
-  --quiet: #55606b;
-  --line: #e6d9c8;
+/* Grand Bazaar. Marigold page, plum cabinet, egg-blue shelves. All sizes are rem or em, so a phone's large-text setting works. */
+@font-face { font-family: Shrikhand; src: url(fonts/shrikhand.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Familjen; src: url(fonts/familjen.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --marigold: #f3bd45; --plum: #4b1c38; --deep: #2b0e20; --egg: #b9dad2; --paper: #fff; --sign: Shrikhand, "Cooper Black", Georgia, serif; --side: clamp(1.1rem, 4.5vw, 4.5rem); color-scheme: only light; }
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font: 400 1.125rem/1.5 Familjen, system-ui, sans-serif; color: var(--deep); background: var(--marigold); overflow-wrap: break-word; }
+img { display: block; width: 100%; height: auto; }
+h1, h2, .free p { font-family: var(--sign); font-weight: 400; line-height: 1.04; text-wrap: balance; }
+h2 { font-size: min(clamp(2rem, 1.4rem + 2.6vw, 3.4rem), 11.5vw); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+.sample-note { padding: .45rem 1rem; background: var(--deep); color: #fff; font-size: .875rem; text-align: center; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .55rem 1.2rem; border: 2px solid var(--plum); border-radius: .3rem; background: var(--plum); color: #fff; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; }
+.button.plain { background: none; color: var(--plum); }
+.buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+/* top of the page */
+.intro { padding: 1.4rem var(--side) 1.2rem; }
+h1 { font-size: clamp(2rem, 14.2vw, 4.6rem); color: var(--plum); line-height: .92; }
+h1 span { display: block; margin-top: .3em; font-size: .44em; }
+.lead { margin: .9rem 0 .7rem; max-width: 27em; }
+.when { margin-bottom: 1rem; }
+.hunt { background: linear-gradient(var(--plum), var(--plum)) bottom / 100% 5.5rem no-repeat; }   /* the floor the cabinet stands on */
+.shelf { position: relative; margin: 0 .7rem; }
+.find { position: absolute; left: var(--tx); top: var(--ty); width: var(--tw); height: var(--th); padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.find::before { content: ""; position: absolute; inset: -.5rem; }          /* a little extra room for thumbs */
+.find img { position: relative; height: 100%; transform-origin: 50% 90%; }
+.tag { position: absolute; left: 50%; bottom: 0; z-index: 1; padding: .2em .55em .22em; background: #fff; color: var(--deep); font: 700 .875rem/1.15 Familjen, sans-serif; white-space: nowrap; transform: translate(-50%, 62%) rotate(-2deg); box-shadow: 0 2px 5px #2b0e2066; }
+.js .find:not(.found) .tag { visibility: hidden; }
+.clue { display: none; }
+.js .clue { margin-top: .9rem; display: flex; align-items: center; justify-content: space-between; gap: .8rem; position: sticky; bottom: 0; z-index: 3; padding: .6rem var(--side) max(.6rem, env(safe-area-inset-bottom)); background: var(--plum); color: #fff; box-shadow: 0 2px 0 var(--plum); }   /* the shadow hides a hairline above Safari's bar */
+.ask { line-height: 1.25; }
+.ask b { color: var(--marigold); }
+.help { flex: none; min-height: 2.75rem; padding: .4rem .9rem; border: 2px solid #fff; border-radius: .3rem; background: none; color: #fff; font: 700 1rem/1.2 Familjen, sans-serif; cursor: pointer; }
+.clue :focus-visible { outline-color: var(--marigold); }
+.shelf:has(.now) :is(.cabinet, .find:not(.now) img) { filter: brightness(.62) saturate(.8); }   /* the shelves dim while one thing is out */
+.shelf:has(.now) .find:not(.now) .tag { visibility: hidden; }
+.hero { overflow-x: clip; }
+.find.now { z-index: 2; }
+.find.now img { transform: translateY(-12%) scale(1.55) rotate(-5deg); }
+.find.now .tag { font-size: 1.125rem; transform: translate(-50%, 45%) rotate(-2deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .find img { transition: transform .5s cubic-bezier(.3, 1.7, .5, 1), filter .3s; }
+  .cabinet { transition: filter .3s; }
+  .find.now .tag { animation: stick .35s .12s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+  .find.hint img { animation: wiggle .5s 3; }
+  @media (hover: hover) { .find:not(.now):hover img { transform: translateY(-2%) scale(1.05); } }
 }
+@media (prefers-reduced-motion: reduce) { .find.hint { outline: 4px solid #fff; outline-offset: 4px; } }
+@keyframes stick { from { transform: translate(-50%, 45%) rotate(-14deg) scale(0); } }
+@keyframes wiggle { 25% { transform: rotate(-7deg) scale(1.1); } 75% { transform: rotate(7deg) scale(1.1); } }
 
-* { box-sizing: border-box; }
-
-/* Phone layout comes first. The wide layout is at the bottom. */
-body {
-  margin: 0;
-  padding-bottom: 72px; /* room for the call bar */
-  background: var(--page);
-  color: var(--text);
-  font: 18px/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif;
-}
-
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-
-.sample-note {
-  margin: 0;
-  padding: 10px 20px;
-  background: var(--accent);
-  color: #1f2730;
-  font-size: 16px;
-  text-align: center;
-}
-
-.top { background: var(--main); color: #fff; padding: 48px 0; }
-h1 { margin: 0; font-size: 42px; line-height: 1.1; text-wrap: balance; }
-.lead { max-width: 32em; margin: 16px 0 28px; font-size: 20px; }
-
-.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
-.button {
-  padding: 13px 22px;
-  border: 2px solid var(--accent);
-  border-radius: 8px;
-  background: var(--accent);
-  color: #1f2730;
-  font-weight: 600;
-  text-decoration: none;
-}
-.button.plain { background: transparent; border-color: #fff; color: #fff; }
-
-h2 { margin: 44px 0 12px; color: var(--main); font-size: 28px; line-height: 1.2; }
-h3 { margin: 24px 0 4px; font-size: 19px; }
-
-.prices { margin: 0; padding: 0; list-style: none; }
-.prices li {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--line);
-}
-.prices span:last-child, td { font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; }
-th { font-weight: 400; }
-td { text-align: right; }
-
+/* the rest */
+.visit { display: grid; gap: 2rem; padding: 3.2rem var(--side); background: #fff; }
+.visit h2, .insta h2, .sell h2 { color: var(--plum); }
+table { width: 100%; margin: 1.4rem 0; border-collapse: collapse; }
+th, td { padding: .65rem 0; border-bottom: 2px solid var(--egg); text-align: left; font-weight: 400; vertical-align: top; }
+td { padding-left: 1rem; font-weight: 700; text-align: right; }
 address { font-style: normal; }
-main a { display: inline-block; padding: 9px 0; color: var(--main); }
+.links { padding: 0; margin-top: .6rem; list-style: none; }
+.links a { display: inline-block; padding: .5rem 0; min-height: 2.75rem; overflow-wrap: anywhere; }
+.photo-slot { display: grid; place-items: center; min-height: 15rem; padding: 1.5rem; background: var(--egg); border: 1rem solid var(--plum); text-align: center; }
+.insta { display: grid; gap: 1.6rem; padding: 3.2rem var(--side); background: var(--egg); }
+.insta p { margin: 1rem 0; max-width: 28em; }
+.insta iframe { width: 100%; max-width: 25rem; height: calc(min(100vw - 2 * var(--side), 25rem) * 1.25 + 54px); border: 0; background: #fff; justify-self: center; }
+.sell { display: grid; gap: 2rem; padding: 3.2rem var(--side) 3.6rem; }
+.sell p { margin: 1rem 0; max-width: 32em; }
+.free { position: relative; }
+.free p { position: absolute; left: 41%; right: 6%; top: 50%; margin: 0; color: var(--plum); font-size: clamp(1.3rem, 5.4vw, 2.2rem); text-align: center; transform: translateY(-50%) rotate(-3deg); }
+.call-bar { position: sticky; bottom: 0; z-index: 3; display: flex; }
+.call-bar a { flex: 1; padding: .85rem 1rem max(.85rem, env(safe-area-inset-bottom)); background: var(--plum); color: #fff; font-weight: 700; text-align: center; text-decoration: none; }
+.call-bar a + a { background: var(--deep); }
+footer { padding: 1.4rem var(--side) 2rem; background: var(--deep); color: #fff; font-size: .9375rem; }
 
-.photos {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
-.photos .empty {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  padding: 8px;
-  border: 2px dashed #9aa7b3;
-  border-radius: 6px;
-  color: var(--quiet);
-  font-size: 16px;
-  text-align: center;
-}
-
-footer { margin-top: 48px !important; padding-bottom: 28px !important; color: var(--quiet); font-size: 16px; }
-
-.call-bar {
-  position: fixed;
-  inset: auto 0 0 0;
-  padding: 15px;
-  background: var(--main);
-  border-top: 2px solid #fff;
-  color: #fff;
-  font-weight: 600;
-  text-align: center;
-  text-decoration: none;
-}
-
-a:focus-visible { outline: 3px solid #e07a00; outline-offset: 3px; }
-
-/* Wider screens: menu on the left, hours and address on the right. */
-@media (min-width: 760px) {
-  body { padding-bottom: 0; }
+/* computers and tablets. em here follows the text size setting, so very large text keeps the phone layout. */
+@media (min-width: 48em) {
+  .hero { display: grid; grid-template-columns: minmax(17rem, 5fr) 8fr; grid-template-rows: auto 1fr; column-gap: clamp(1.5rem, 3.5vw, 4rem); padding: clamp(1.5rem, 3vw, 3rem) var(--side) 0; border-bottom: 2.75rem solid var(--plum); }
+  .hunt { display: contents; }
+  .shelf { margin: 0 0 -3px; grid-column: 2; grid-row: 1 / 3; align-self: end; max-width: 66rem; }
+  .intro { padding: 0; }
+  h1 { font-size: clamp(2.9rem, 6.3vw, 6.6rem); }
+  .lead { font-size: clamp(1.1rem, 1.5vw, 1.4rem); margin-top: 1.4rem; }
+  .js .clue { position: static; align-self: end; margin: 1.5rem 0 2rem; padding: .9rem 1rem; border-radius: .3rem; }
+  .find { left: var(--wx); top: var(--wy); width: var(--ww); height: var(--wh); }
+  .visit, .sell, .insta { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); padding-block: 5.5rem; align-items: center; }
+  .photo-slot { min-height: 24rem; align-self: stretch; }
+  .free p { font-size: clamp(1.3rem, 2.6vw, 2.6rem); }
   .call-bar { display: none; }
-  .top { padding: 80px 0; }
-  h1 { font-size: 64px; }
-  .columns { display: grid; grid-template-columns: 3fr 2fr; gap: 72px; }
-  .photos { grid-template-columns: repeat(4, 1fr); }
 }
-
-/* SAMPLE ONLY: the banner stays in view so nobody mistakes this for the real site. */
-.sample-note { position: sticky; top: 0; z-index: 2; }
-
-/* A labeled gap: something only the owner can tell us. */
-.blank {
-  margin: 16px 0;
-  padding: 12px 14px;
-  border: 2px dashed #9aa7b3;
-  border-radius: 6px;
-  color: var(--quiet);
-  font-size: 16px;
-}
-
-/* Header: words on the left, the shop's best photo on the right (below on phones). */
-.hero-photo {
-  display: grid;
-  place-items: center;
-  margin-top: 32px;
-  aspect-ratio: 4 / 3;
-  padding: 16px;
-  border: 2px dashed #f3c9a0;
-  border-radius: 10px;
-  background: #74190c;
-  font-size: 17px;
-  text-align: center;
-}
-
-/* The strip for news, such as a sale. */
-.news { background: var(--accent); }
-.news p { margin: 0 auto; padding: 16px 20px; font-size: 19px; }
-
-/* What they sell, as simple cards. */
-.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
-.kinds li { padding: 18px 16px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-weight: 600; }
-
-@media (min-width: 760px) {
-  .top .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .hero-photo { margin-top: 0; }
-  .kinds { grid-template-columns: repeat(3, 1fr); }
-}
-
-/* Instagram posts: one per row on phones, three across on computers. */
-.posts { display: grid; gap: 16px; }
-.posts iframe { display: block; width: 100%; height: 640px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
-@media (min-width: 760px) { .posts { grid-template-columns: repeat(3, 1fr); } }
