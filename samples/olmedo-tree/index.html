@@ -7,33 +7,36 @@
   <meta name="description" content="Sample page by NorthPine Studios. Not the official website of Olmedo Tree Service.">
   <!-- SAMPLE ONLY: keeps search engines from listing it. -->
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#bfe0f2">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="theme-color" content="#bfe0f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#182b33" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Olmedo Tree Service">
   <meta property="og:description" content="Big trees, tight yards. A sample website by NorthPine Studios.">
   <link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script>(c=>{c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&parseFloat(getComputedStyle(document.documentElement).fontSize)<23)c.add('loading')})(document.documentElement.classList)</script>
+  <link rel="stylesheet" href="style.css?v=13">
+  <script>/* scenes: phones, tablets and tall windows. Everyone else gets the scroll-driven tree. */
+  (c=>{c.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches||parseFloat(getComputedStyle(document.documentElement).fontSize)>=23)return;matchMedia('(max-aspect-ratio: 19/20), (pointer: coarse)').matches?c.add('scenes','live'):c.add('loading')})(document.documentElement.classList)</script>
 </head>
 <body>
   <a class="skip" href="#work">Skip the animation</a>
   <!-- SAMPLE ONLY: delete this line once the owner approves the page. -->
   <p class="sample-note">Sample by NorthPine Studios, not the official website.</p>
 
-  <header class="bar">
-    <a class="name" href="#top">Olmedo <span>Tree Service</span></a>
-    <nav aria-label="Main">
-      <a href="#work">What we do</a>
-      <a href="#reviews">Reviews</a>
-      <a class="call" href="tel:+12037704242">(203) 770-4242</a>
-    </nav>
-  </header>
-
   <main id="top">
     <!-- The tree. Scrolling through this section takes it down. -->
     <section class="job" aria-label="A big tree coming down in a small yard">
+      <header class="bar"><div class="bar-in">
+        <a class="name" href="#top">Olmedo <span>Tree Service</span></a>
+        <nav aria-label="Main">
+          <a href="#work">What we do</a>
+          <a href="#reviews">Reviews</a>
+          <a class="call" href="tel:+12037704242">(203) 770-4242</a>
+        </nav>
+      </div></header>
       <div class="stage">
         <div class="sky" aria-hidden="true"></div>
-        <picture class="poster"><source media="(max-aspect-ratio: 19/20)" srcset="img/poster-phone.jpg"><img src="img/poster-wide.jpg" alt="Drawing of a huge orange oak in a small front yard, right next to a house" width="1600" height="900"></picture>
+        <picture class="poster"><source media="(max-aspect-ratio: 19/20)" srcset="img/poster-phone.jpg"><img src="img/poster-wide.jpg" alt="Computer picture of a huge orange oak in a small front yard, right next to a house" width="1600" height="900"></picture>
         <canvas id="tree" aria-hidden="true"></canvas>
 
         <div class="haze" aria-hidden="true"></div>
@@ -42,14 +45,14 @@
           <p>Tree removal and tree work in Unionville, CT.</p>
           <p class="buttons">
             <a class="button" href="tel:+12037704242">Call Olmedo</a>
-            <a class="button light" href="sms:+12037704242?&amp;body=Hi%2C%20I%20have%20a%20tree%20I%20need%20looked%20at.%20Here%20is%20a%20photo%3A">Text a photo of your tree</a>
+            <a class="button light" href="sms:+12037704242?&amp;body=Hi%2C%20I%20have%20a%20tree%20I%20need%20looked%20at.%20Here%20is%20a%20photo%3A">Text a photo<span class="more"> of your tree</span></a>
           </p>
-          <p class="hint">Scroll to take it down</p>
+          <div class="hints"><p class="hint">Scroll to take it down</p><a class="jump" href="#work">Skip<span class="more"> to what we do</span></a></div>
         </div>
 
         <ol class="steps">
           <li class="words step"><h2>Up we go</h2><p>The crew ropes in and starts with the lowest limbs.</p></li>
-          <li class="words step"><h2>Limb by limb</h2><p>Branches come down on a rope, away from your roof.</p></li>
+          <li class="words step"><h2>Limb by limb</h2><p>Branches come down on a rope, one at a time.</p></li>
           <li class="words step"><h2>Then the trunk</h2><p>Cut from the top, one piece at a time.</p></li>
         </ol>
 
@@ -60,18 +63,83 @@
           <figcaption>Todd A., Google review</figcaption>
         </figure>
       </div>
-      <img class="after" src="img/after-wide.jpg" alt="Drawing of the same yard after the job: the house in full sun, a low stump and a neat stack of logs" width="1600" height="900" loading="lazy">
+      <!-- Phones and tablets: five still pictures from one camera spot, stacked in place. Each one scrolls away and shows the
+           next one underneath. The browser does all of it (position: sticky), no script. The name and phone number are in every
+           picture so they move with it; only the first copy is read out by screen readers. -->
+      <div class="scenes">
+        <div class="scene" style="--n:0"><div class="view">
+          <div class="bar-in">
+            <a class="name" href="#top">Olmedo <span>Tree Service</span></a>
+            <nav aria-label="Main"><a href="#work">What we do</a><a href="#reviews">Reviews</a><a class="call" href="tel:+12037704242">(203) 770-4242</a></nav>
+          </div>
+          <picture class="poster"><source media="(max-aspect-ratio: 19/20)" srcset="img/poster-phone.jpg"><source media="(pointer: coarse)" srcset="img/poster-wide.jpg"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Computer picture of a huge orange oak in a small front yard, right next to a house" decoding="sync"></picture>
+          <div class="haze" aria-hidden="true"></div>
+          <div class="words hero">
+            <h1>Big trees, tight yards.</h1>
+            <p>Tree removal and tree work in Unionville, CT.</p>
+            <p class="buttons">
+              <a class="button" href="tel:+12037704242">Call Olmedo</a>
+              <a class="button light" href="sms:+12037704242?&amp;body=Hi%2C%20I%20have%20a%20tree%20I%20need%20looked%20at.%20Here%20is%20a%20photo%3A">Text a photo<span class="more"> of your tree</span></a>
+            </p>
+            <div class="hints"><p class="hint">Scroll to take it down</p><a class="jump" href="#work">Skip<span class="more"> to what we do</span></a></div>
+          </div>
+        </div></div>
+        <div class="scene" style="--n:1"><div class="view">
+          <div class="bar-in" aria-hidden="true">
+            <a class="name" href="#top" tabindex="-1">Olmedo <span>Tree Service</span></a>
+            <nav><a href="#work" tabindex="-1">What we do</a><a href="#reviews" tabindex="-1">Reviews</a><a class="call" href="tel:+12037704242" tabindex="-1">(203) 770-4242</a></nav>
+          </div>
+          <picture class="poster"><source media="(max-aspect-ratio: 19/20)" srcset="img/scene-1-phone.webp"><source media="(pointer: coarse)" srcset="img/scene-1-wide.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="The climber is up in the oak and the first low limb hangs on a rope" decoding="sync"></picture>
+          <div class="haze" aria-hidden="true"></div>
+          <div class="words step"><h2>Up we go</h2><p>The crew ropes in and starts with the lowest limbs.</p></div>
+          <div class="clock" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/><path d="M30 4a26 26 0 1 1 0 52a26 26 0 1 1 0-52" pathLength="1" style="stroke-dashoffset:0.75"/></svg><b>1</b><span>hour</span></div>
+        </div></div>
+        <div class="scene" style="--n:2"><div class="view">
+          <div class="bar-in" aria-hidden="true">
+            <a class="name" href="#top" tabindex="-1">Olmedo <span>Tree Service</span></a>
+            <nav><a href="#work" tabindex="-1">What we do</a><a href="#reviews" tabindex="-1">Reviews</a><a class="call" href="tel:+12037704242" tabindex="-1">(203) 770-4242</a></nav>
+          </div>
+          <picture class="poster"><source media="(max-aspect-ratio: 19/20)" srcset="img/scene-2-phone.webp"><source media="(pointer: coarse)" srcset="img/scene-2-wide.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Only the top of the oak is left, and a big limb comes down on a rope" decoding="sync"></picture>
+          <div class="haze" aria-hidden="true"></div>
+          <div class="words step"><h2>Limb by limb</h2><p>Branches come down on a rope, one at a time.</p></div>
+          <div class="clock" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/><path d="M30 4a26 26 0 1 1 0 52a26 26 0 1 1 0-52" pathLength="1" style="stroke-dashoffset:0.5"/></svg><b>2</b><span>hours</span></div>
+        </div></div>
+        <div class="scene" style="--n:3"><div class="view">
+          <div class="bar-in" aria-hidden="true">
+            <a class="name" href="#top" tabindex="-1">Olmedo <span>Tree Service</span></a>
+            <nav><a href="#work" tabindex="-1">What we do</a><a href="#reviews" tabindex="-1">Reviews</a><a class="call" href="tel:+12037704242" tabindex="-1">(203) 770-4242</a></nav>
+          </div>
+          <picture class="poster"><source media="(max-aspect-ratio: 19/20)" srcset="img/scene-3-phone.webp"><source media="(pointer: coarse)" srcset="img/scene-3-wide.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="All the limbs are gone and the bare trunk is being cut from the top" decoding="sync"></picture>
+          <div class="haze" aria-hidden="true"></div>
+          <div class="words step"><h2>Then the trunk</h2><p>Cut from the top, one piece at a time.</p></div>
+          <div class="clock" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/><path d="M30 4a26 26 0 1 1 0 52a26 26 0 1 1 0-52" pathLength="1" style="stroke-dashoffset:0.25"/></svg><b>3</b><span>hours</span></div>
+        </div></div>
+        <div class="scene" style="--n:4"><div class="view">
+          <div class="bar-in" aria-hidden="true">
+            <a class="name" href="#top" tabindex="-1">Olmedo <span>Tree Service</span></a>
+            <nav><a href="#work" tabindex="-1">What we do</a><a href="#reviews" tabindex="-1">Reviews</a><a class="call" href="tel:+12037704242" tabindex="-1">(203) 770-4242</a></nav>
+          </div>
+          <picture class="poster"><source media="(max-aspect-ratio: 19/20)" srcset="img/scene-4-phone.webp"><source media="(pointer: coarse)" srcset="img/scene-4-wide.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="The same yard after the job: a low stump and neat rows of logs" decoding="sync"></picture>
+          <div class="haze" aria-hidden="true"></div>
+          <figure class="words quote">
+            <blockquote>&ldquo;We had Olmedo Tree Service remove a massive oak tree from our tiny front yard, which was a bit tricky. Their crew climbed and cut the entire thing down in about 4 hours, and did not cause any damage to our property.&rdquo;</blockquote>
+            <figcaption>Todd A., Google review</figcaption>
+          </figure>
+          <div class="clock" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/><path d="M30 4a26 26 0 1 1 0 52a26 26 0 1 1 0-52" pathLength="1" style="stroke-dashoffset:0.0"/></svg><b>4</b><span>hours</span></div>
+        </div></div>
+      </div>
+      <img class="after" src="img/after-wide.jpg" alt="Computer picture of the same yard after the job: the house in full sun, a low stump and two neat rows of logs" width="1600" height="900" loading="lazy">
     </section>
 
     <section class="work" id="work" aria-labelledby="work-title">
       <h2 id="work-title">What we do</h2>
       <div class="work-grid">
         <ul class="jobs">
-          <li><h3>Tree removal</h3><p>Dead, leaning or just too close to the house.</p><img src="img/trunk-by-house.jpg" alt="A tall bare trunk beside a house, mid-removal, with cut rounds on the ground" width="750" height="1000" loading="lazy"></li>
+          <li><h3>Tree removal</h3><p>Big trees in small yards, right next to the house.</p><img src="img/trunk-by-house.jpg" alt="A tall bare trunk beside a house, mid-removal, with cut rounds on the ground" width="750" height="1000" loading="lazy"></li>
           <li><h3>Bucket truck</h3><p>For limbs a ladder can't reach.</p><img src="img/bucket-truck.jpg" alt="Olmedo's bucket truck with its arm raised into tall pines" width="750" height="1000" loading="lazy"></li>
           <li><h3>Trimming</h3><p>Lighter crowns, clear roofs, more sun on the grass.</p><img src="img/birch.jpg" alt="A tall birch on a green lawn at the edge of the woods" width="750" height="1000" loading="lazy"></li>
           <li><h3>Storm damage</h3><p>Tree down after a storm? Call and we'll talk it through.</p><img src="img/logs-in-snow.jpg" alt="Big logs cut and laid out in the snow, with an orange chainsaw in front" width="750" height="1000" loading="lazy"></li>
-          <li><h3>Wood and cleanup</h3><p>The yard left clean, and logs you can keep for the stove.</p><img src="img/log-pile.jpg" alt="A high stack of freshly cut logs with the Olmedo truck behind it" width="750" height="1000" loading="lazy"></li>
+          <li><h3>Cleanup</h3><p>The yard gets cleaned up when the work is done.</p><img src="img/log-pile.jpg" alt="A high stack of freshly cut logs with the Olmedo truck behind it" width="750" height="1000" loading="lazy"></li>
         </ul>
         <div class="frame" aria-hidden="true"></div>
       </div>
@@ -112,6 +180,6 @@
   </footer>
 
   <div class="thumb-bar"><a href="tel:+12037704242">Call</a><a href="sms:+12037704242?&amp;body=Hi%2C%20I%20have%20a%20tree%20I%20need%20looked%20at.%20Here%20is%20a%20photo%3A">Text a photo</a></div>
-  <script src="site.js?v=2" defer onerror="document.documentElement.classList.remove('js','loading')"></script>
+  <script src="site.js?v=13" defer onerror="document.documentElement.classList.remove('js','loading')"></script>
 </body>
 </html>
