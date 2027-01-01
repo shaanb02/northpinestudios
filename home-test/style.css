@@ -1,0 +1,120 @@
+/* Colors come from the NorthPine logo: deep blue, near white and one gold star. */
+:root{--ink:#15124a;--blue:#28208c;--paper:#fff;--mist:#eeedfb;--gold:#ffc23d;--soft:#4b4878;
+  --band:#15124a;--line:#d6d4ee;--dark:#15124a;--frame:#15124a}
+/* Dark mode only swaps the colors. --band and --dark stay deep blue in both. */
+@media(prefers-color-scheme:dark){:root{--ink:#f1f0ff;--blue:#aaa4ff;--paper:#0f0d33;--mist:#1b184f;--soft:#bdb9e6;--band:#1f1a6b;--line:#37337a;--frame:#5550a8}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:24px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1{font-size:clamp(2.3rem,5.6vw,4rem);line-height:1.06;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;letter-spacing:-.02em}
+h3{font-size:1.15rem;line-height:1.3}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;z-index:9}
+.small{font-size:.95rem;color:var(--soft)}.center{text-align:center}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--ink);font-size:1.1rem}
+.brand svg{height:32px;fill:var(--blue)}
+nav{display:flex;gap:22px}nav a{color:var(--ink);text-decoration:none;padding-block:8px;font-size:1rem}nav a:hover{text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;padding-block:48px 84px}
+.lead{font-size:1.25rem;margin:22px 0 30px;max-width:32em}
+.button{display:inline-block;background:var(--gold);color:var(--dark);font-weight:700;text-decoration:none;padding:15px 24px;border-radius:10px}
+.button:hover{background:#ffd06a}
+.button+.small{margin-top:14px}
+
+.switch{display:flex;width:max-content;margin:0 auto 18px;background:var(--mist);border-radius:10px;padding:4px}
+.switch button{font:inherit;font-size:1rem;border:0;background:none;color:var(--ink);padding:9px 18px;border-radius:7px;cursor:pointer}
+.switch [aria-pressed=true]{color:#fff}
+/* One blue pill slides between the two buttons. Both buttons are the same width, so it moves by exactly its own width. */
+.switch{position:relative;display:grid;grid-template-columns:1fr 1fr}
+.switch::before{content:"";position:absolute;inset:4px 50% 4px 4px;border-radius:7px;background:#28208c;transition:transform .26s cubic-bezier(.3,.7,.2,1)}
+.switch[data-on=new]::before{transform:translateX(100%)}
+.switch button{position:relative;transition:color .2s}
+.phone{width:280px;height:440px;margin:0 auto 14px;border:9px solid var(--frame);border-radius:34px;overflow:hidden;position:relative}
+.screen{height:100%;padding:24px 20px}
+.screen[hidden]{display:none}
+/* The new site is pulled down over the old one like a shade. script.js turns this on. */
+.ready .screen{position:absolute;inset:0;transition:clip-path .34s cubic-bezier(.3,.7,.2,1),visibility .34s}
+.ready .new{clip-path:inset(0)}
+.ready .new.off{clip-path:inset(0 0 100% 0);visibility:hidden}
+.ready .old.off{visibility:hidden}
+/* The old site is ugly on purpose: tiny text, clashing colors. */
+.old{background:#fbf7b5;color:#222;font:10px/1.35 "Times New Roman",serif;text-align:center;padding:16px 10px}
+.old p{margin-bottom:14px}.o-title{color:#a80000;font-weight:700;font-size:12px}.o-link{color:#00c;text-decoration:underline}
+.new{background:#fffaf5;color:#3a1d0f}
+.n-name{font-size:1.55rem;font-weight:700;line-height:1.15}
+.n-open{color:#1f6b3a;font-weight:600;margin:8px 0 18px}
+.n-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.n-row span{background:#8a3b12;color:#fff;text-align:center;padding:11px 0;border-radius:9px;font-size:1rem;font-weight:600}
+.n-head{font-weight:700}
+.new ul{list-style:none;padding:0}.new li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ecdccd;font-size:1rem}
+
+.needs{background:var(--band);color:#fff;padding-block:68px}
+.needs dl{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:32px}
+.needs dt{font-size:1.25rem;font-weight:700;color:var(--gold);margin-bottom:6px}
+
+.how{padding-block:84px}
+.how ol{padding:0;margin-top:30px;list-style:none;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:56px 1fr 1.4fr;gap:16px;padding:22px 0;border-top:1px solid var(--line);align-items:baseline}
+.how li::before{content:counter(s);font-size:1.6rem;font-weight:700;color:var(--blue)}
+.own{background:var(--mist);padding:20px 24px;border-radius:12px;margin-top:14px}
+
+.videos{background:var(--band);color:#fff;padding-block:76px}
+.videos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:56px;align-items:center}
+.videos p{margin-top:16px}
+.follow{display:flex;flex-wrap:wrap;gap:12px}.videos .follow{margin-top:26px}
+.button.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.button.line:hover{background:#ffffff1f}
+.button{transition:background-color .18s,transform .12s}.button:active{transform:scale(.97)}
+.covers{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.covers a{position:relative;display:block;color:#fff;text-decoration:none;line-height:1.3;border-radius:16px}
+.covers b{display:block;margin-top:12px;font-size:1.05rem}.covers a:hover b{text-decoration:underline}
+.cover{display:block;position:relative;border-radius:16px;overflow:hidden;transition:transform .18s}
+.cover img{display:block;width:100%;height:auto}
+.covers a:active .cover{transform:scale(.97)}
+.cover svg{position:absolute;right:12px;bottom:12px;width:44px;transition:transform .2s}
+.cover circle{fill:var(--gold)}.cover path{fill:var(--dark)}
+.covers a:hover svg,.covers a:focus-visible svg{transform:scale(1.18)}
+.secs{display:block;font-size:.95rem;color:#cfccf5;margin-top:2px}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.apps{background:var(--mist);padding-block:76px}
+.intro{max-width:40em;margin-top:14px}
+.applist{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.applist a{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);line-height:1.35;font-size:1rem}
+.applist b{display:block;font-size:1.1rem}.applist a:hover b{text-decoration:underline}
+.applist img{border-radius:15px;flex:none}
+
+.next{display:grid;grid-template-columns:140px 1fr;gap:40px;padding-block:80px 0;align-items:start}
+.next img{border-radius:32px}
+.next p{max-width:38em;margin-top:14px}
+.next .tag{margin:0 0 8px;font-weight:700;color:var(--blue)}
+.next .button{margin-top:24px}
+
+.contact{padding-block:88px}
+.contact p{margin:12px 0 22px}
+.mail{font-size:clamp(1.15rem,4.6vw,2.2rem);font-weight:700;overflow-wrap:anywhere}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;padding-block:24px 40px;font-size:.95rem;color:var(--soft)}
+
+footer a{display:inline-block;padding:6px 0;margin-right:14px}
+
+@media(max-width:800px){
+  .videos .wrap{grid-template-columns:minmax(0,1fr);gap:34px}
+  .hero{grid-template-columns:1fr;gap:44px;padding-block:24px 64px}
+  .needs dl{grid-template-columns:1fr;gap:24px}
+  .applist{grid-template-columns:1fr 1fr}
+  .how li{grid-template-columns:36px 1fr}.how li p{grid-column:2}
+}
+@media(max-width:600px){.next{grid-template-columns:1fr;gap:22px}.next img{width:96px;height:96px;border-radius:22px}}
+/* Phones: big covers in a row you swipe, with the next one peeking in. This is the phone's own scrolling, no script. */
+@media(max-width:600px){
+  .covers{grid-template-columns:repeat(3,62vw);gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:24px;margin-inline:-24px;padding:4px 24px 10px;scrollbar-width:none}
+  .covers::-webkit-scrollbar{display:none}
+  .covers li{scroll-snap-align:start}
+}
+@media(max-width:520px){.applist{grid-template-columns:1fr}nav{gap:4px 14px;flex-wrap:wrap}nav a{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before{transition:none!important}}
