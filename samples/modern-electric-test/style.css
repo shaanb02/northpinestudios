@@ -1,0 +1,82 @@
+/* Dusk outside, lamp light inside, and the grey steel of a breaker panel. No JavaScript: each breaker is a checkbox. */
+@font-face { font-family: Saira; src: url(fonts/saira.woff2) format("woff2"); font-weight: 400 800; font-stretch: 75% 125%; font-display: swap; }
+:root { color-scheme: light dark; --paper: #f4f6fa; --ink: #1e2a47; --soft: #4a5675; --dusk: #232f50; --steel: #c9d0d6; --lamp: #ffd591; --copper: #9c4a1e; --gap: clamp(1.15rem, 4.5vw, 4.5rem); }
+@media (prefers-color-scheme: dark) { :root { --paper: #182138; --ink: #eef1f8; --soft: #b7c1da; --copper: #f0a673; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.0625rem/1.5 Saira, system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+h1, h2, p, ul, dl, dd, blockquote, fieldset { margin: 0; padding: 0; border: 0; } li { list-style: none; }
+h1, h2, .number, .name, .price blockquote { font-weight: 650; font-stretch: 82%; line-height: 1.04; letter-spacing: -.012em; text-wrap: balance; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; } a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; z-index: 9; background: #fff; color: #1e2a47; padding: .8rem 1rem; } .skip:focus { left: 1rem; top: 1rem; }
+.sample-note { background: #131b31; color: #fff; font-size: .875rem; text-align: center; padding: .4rem 1rem; }
+
+/* ---------- house and panel ---------- */
+.hero { position: relative; background: var(--dusk); color: #fff; } .hero :focus-visible { outline-color: #fff; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1rem; padding: .9rem var(--gap); }
+.name { font-size: 1.55rem; }
+.call { font-size: min(1.0625rem, 6.4vw); background: var(--lamp); color: #1e2a47; font-weight: 700; text-decoration: none; padding: .65rem 1rem; min-height: 44px; border-radius: 4px; } .call:hover { background: #fff; }
+.say { padding: .5rem var(--gap) 1.1rem; }
+h1 { font-size: clamp(2.5rem, 11.6vw, 3.6rem); } .say p { margin-top: .6rem; font-size: 1.125rem; max-width: 36ch; }
+.house { position: relative; aspect-ratio: 880 / 850; isolation: isolate; overflow: hidden; background: #3a3a55; }
+.house picture { position: absolute; inset: 0; }
+.light { mix-blend-mode: screen; opacity: 0; transition: opacity .25s; }
+/* a lamp coming on: a quick flicker, then steady */
+@keyframes on { 0% { opacity: 0; } 12% { opacity: .8; } 22% { opacity: .15; } 36% { opacity: .9; } 46% { opacity: .5; } 100% { opacity: 1; } }
+.hero:has(#kitchen:checked) .l-kitchen, .hero:has(#living:checked) .l-living, .hero:has(#bedroom:checked) .l-bedroom, .hero:has(#basement:checked) .l-basement { opacity: 1; animation: on .7s; }
+
+.panel { min-width: 0; background: linear-gradient(#d3d9de, #b9c2c9); color: #1b2540; padding: .5rem var(--gap) 1.3rem; }
+legend { float: left; width: 100%; font-weight: 650; padding: .5rem 0 .35rem; }
+.panel label { position: relative; clear: both; display: grid; grid-template-columns: 86px minmax(0, 1fr); overflow-wrap: anywhere; column-gap: 1rem; align-items: center; min-height: 58px; padding: .4rem 0; cursor: pointer; }
+.panel input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+/* the breaker: a black body with a handle that slides across, orange window when on */
+.panel i { grid-row: 1 / 4; align-self: center; position: relative; height: 38px; border-radius: 5px; background: #1c2027; box-shadow: inset 0 0 0 3px #30363f, 0 2px 3px #0005; }
+.panel i::before { content: ""; position: absolute; inset: 8px 46px 8px 9px; border-radius: 3px; background: linear-gradient(90deg, #59616d, #8b94a1); transition: translate .13s cubic-bezier(.5, 0, .8, 1); box-shadow: 2px 0 3px #0009; }
+.panel i::after { content: ""; position: absolute; right: 10px; top: 14px; width: 10px; height: 10px; border-radius: 2px; background: #434a55; transition: right .13s, background .13s; }
+.panel input:checked + i::before { translate: 37px 0; } .panel input:checked + i::after { right: 65px; background: #ff9d3c; }
+.panel b { font-size: 1.1875rem; font-weight: 650; line-height: 1.2; }
+.panel q, .panel small { display: none; grid-column: 2; line-height: 1.4; } .panel small { font-size: .9375rem; color: #38435f; } .panel q { quotes: "“" "”"; }
+@keyframes out { from { opacity: 0; transform: translateX(-1.6rem); } }   /* the review comes out of the breaker that was flipped */
+.panel label:has(:checked) q, .panel label:has(:checked) small { display: block; animation: out .3s cubic-bezier(.2, .8, .3, 1) backwards; } .panel label:has(:checked) small { animation-delay: .05s; } .panel label:has(:checked) i { align-self: start; margin-top: .3rem; } .panel label:has(:checked) b { align-self: end; padding-top: .3rem; }
+.panel label:has(:focus-visible) { outline: 3px solid #1b2540; outline-offset: 2px; }
+
+/* ---------- price quote ---------- */
+.price { padding: clamp(3.2rem, 7vw, 5.8rem) var(--gap); }
+.price blockquote { font-size: clamp(2.2rem, 9.4vw, 5.6rem); max-width: 17ch; }
+.price p { margin-top: 1.4rem; max-width: 36ch; font-size: 1.1875rem; } .price b { font-weight: 650; } .score strong { font-size: 2rem; font-weight: 650; font-stretch: 82%; color: var(--copper); margin-right: .2rem; }
+
+/* ---------- jobs, hung on a copper wire ---------- */
+.jobs { background: var(--dusk); color: #fff; padding: clamp(3rem, 7vw, 6rem) var(--gap); }
+h2 { font-size: clamp(1.9rem, 7.4vw, 3.2rem); }
+.jobs ul { margin-top: 1.8rem; }
+.jobs li { position: relative; border-left: 4px solid #c77a45; padding: .5rem 0 .5rem 1.9rem; font-size: clamp(1.25rem, 5.2vw, 1.75rem); line-height: 1.25; font-weight: 500; font-stretch: 88%; }
+.jobs li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 1.2rem; margin-top: -.12em; height: 4px; border-radius: 0 3px 3px 0; background: #c77a45; }
+.jobs > p { margin-top: 1.4rem; font-size: 1.125rem; }
+
+/* ---------- call ---------- */
+.contact { padding: clamp(3.2rem, 8vw, 6.5rem) var(--gap); display: grid; gap: 1.8rem; }
+.number { display: block; width: fit-content; min-height: 44px; margin-top: .4rem; font-size: min(14.2vw, 8.5rem); color: var(--copper); text-decoration: none; white-space: nowrap; } .number:hover { color: var(--ink); }
+dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding: .4rem 0; } .facts { font-size: 1.1875rem; max-width: 27rem; } dt { font-weight: 650; } .facts p { margin-top: .9rem; }
+.safe { font-weight: 600; max-width: 46ch; }
+footer { background: #131b31; color: #cdd5e8; padding: 1.6rem var(--gap); font-size: .9375rem; } footer p { max-width: 70ch; }
+
+/* phones: the house stays in view while the breakers scroll under it, so each flip can be seen */
+@media (max-width: 599px) and (min-height: 600px) { .house { position: sticky; top: 0; z-index: 2; } }
+@media (min-width: 600px) and (max-width: 899px) { .panel { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; align-items: start; } legend { grid-column: 1 / -1; } }
+/* ---------- computers: the evening fills the screen, the panel hangs under the headline ---------- */
+@media (min-width: 900px) {
+  .hero { display: grid; grid-template: auto auto 1fr / minmax(22rem, 38%) 1fr; min-height: max(44rem, calc(100vh - 2.2rem)); }
+  .house { position: absolute; inset: 0; aspect-ratio: auto; } .house img { object-position: 100% 60%; }
+  .house::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #1b2442d9, #1b244280 38%, transparent 56%); }
+  header { grid-column: 1 / -1; z-index: 2; } .say { grid-column: 1; z-index: 2; padding: 1.2rem 0 0 var(--gap); } h1 { font-size: clamp(3rem, 5vw, 5.6rem); }
+  .panel { grid-column: 1; grid-row: 3; z-index: 2; align-self: start; margin: 1.6rem 0 2.5rem var(--gap); padding: .5rem 1.3rem 1rem; border-radius: 8px; box-shadow: 0 0 0 1px #8e98a1, 0 14px 30px #0007; }
+  .price { display: grid; grid-template-columns: 1.7fr 1fr; column-gap: 5rem; align-items: center; }
+  .jobs ul { columns: 2; column-gap: 4rem; } .jobs li { break-inside: avoid; }
+  .contact { grid-template-columns: 1.6fr 1fr; align-items: end; column-gap: 5rem; } .number { font-size: min(9vw, 8.5rem); }
+}
+/* phone held sideways: house on the right, words and breakers on the left */
+@media (min-width: 640px) and (max-width: 899px) and (max-height: 500px) {
+  .hero { display: grid; grid-template-columns: 1fr 1fr; } header { grid-column: 1 / -1; } .house { grid-column: 2; grid-row: 2 / 4; align-self: start; } .panel { grid-column: 1; display: block; } h1 { font-size: 2.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

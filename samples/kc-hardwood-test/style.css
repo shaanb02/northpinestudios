@@ -1,0 +1,75 @@
+/* The page is painted the same sage as the room, so the headline sits on the wall above the floor. */
+@font-face { font-family: Bricolage; src: url(fonts/bricolage.woff2) format("woff2"); font-weight: 400 800; font-stretch: 75% 100%; font-display: swap; }
+:root { color-scheme: light dark; --wall: #aebcb1; --page: #f3f6f3; --ink: #1c2c26; --soft: #42534b; --red: #9b3527; --on: #fff; --gap: clamp(1.15rem, 4.5vw, 4.5rem); }
+@media (prefers-color-scheme: dark) { :root { --page: #17231e; --ink: #edf3ef; --soft: #b5c5bc; --red: #f09a86; --on: #2a0d08; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.0625rem/1.5 Bricolage, system-ui, sans-serif; color: var(--ink); background: var(--page); }
+h1, h2, p, ul, dl, dd, fieldset { margin: 0; padding: 0; border: 0; } li { list-style: none; }
+h1, h2, .number, .name, .work dt { font-weight: 750; font-stretch: 78%; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+img, canvas { display: block; } [hidden] { display: none !important; } a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; z-index: 9; background: #fff; color: #1c2c26; padding: .8rem 1rem; } .skip:focus { left: 1rem; top: 1rem; }
+.sample-note { background: #1c2c26; color: #fff; font-size: .875rem; text-align: center; padding: .4rem 1rem; }
+
+/* ---------- the room ---------- */
+/* phone held sideways */
+@media (min-width: 640px) and (max-width: 899px) and (max-height: 500px) { h1 { font-size: 2.6rem; } .floor { aspect-ratio: 900 / 480; } }
+.room { position: relative; background: var(--wall); color: #1c2c26; } .room :focus-visible { outline-color: #1c2c26; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1rem; padding: .9rem var(--gap); }
+.name { font-size: 1.5rem; }
+.call { display: inline-flex; align-items: center; min-height: 46px; padding: .4rem 1rem; background: #9b3527; color: #fff; font-weight: 700; font-size: min(1.0625rem, 6.4vw); text-decoration: none; } .call:hover { background: #1c2c26; }
+.say { padding: .4rem var(--gap) .4rem; } h1 { font-size: clamp(2.6rem, 12.4vw, 4rem); } .say p { margin-top: .7rem; font-size: 1.125rem; max-width: 32ch; }
+.floor { position: relative; aspect-ratio: 900 / 900; overflow: hidden; background: #a9b7ab; user-select: none; -webkit-user-select: none; }
+.floor picture, .floor canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .floor picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; pointer-events: none; }
+.floor::after { content: ""; position: absolute; inset: 0 0 auto; height: 16%; background: linear-gradient(var(--wall), transparent); pointer-events: none; }
+.floor picture:not(.worn, .f-bare) { opacity: 0; transition: opacity .5s; }
+.room:has(#natural:checked) .f-natural, .room:has(#honey:checked) .f-honey, .room:has(#chestnut:checked) .f-chestnut, .room:has(#walnut:checked) .f-walnut { opacity: 1 !important; }
+/* without JavaScript the floor is simply half done */
+.worn { clip-path: polygon(0 0, 52% 0, 44% 100%, 0 100%); } .js .worn { visibility: hidden; }
+canvas { touch-action: pan-y; cursor: grab; transition: opacity .7s; } .done canvas { opacity: 0; pointer-events: none; }
+.sander { position: absolute; left: 0; top: 0; width: 27%; height: auto; max-width: 15rem; pointer-events: none; transform-origin: 50% 88%; transition: opacity .5s; will-change: transform; } .done .sander { opacity: 0; }
+.hint { position: absolute; left: clamp(16px, 4.5vw, 72px); bottom: 1.5rem; color: #fff; font-weight: 700; font-size: min(1.125rem, 4.6vw); text-shadow: 0 1px 3px #000, 0 0 14px #000; pointer-events: none; }
+.floor::before { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 24%; background: linear-gradient(transparent, #12100da6); pointer-events: none; } .sander, .hint, .all { z-index: 2; }
+.all { position: absolute; right: clamp(16px, 4.5vw, 72px); bottom: 1rem; min-height: 46px; padding: 5px 14px; font: 700 min(1.0625rem, 4.4vw)/1.2 Bricolage, sans-serif; color: #1c2c26; background: #fff; border: 0; border-radius: 0; cursor: pointer; } .all:hover { background: #1c2c26; color: #fff; }
+
+/* sample boards: strips cut from the same pictures */
+.stains { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.6rem, 1fr)); gap: 5px; min-width: 0; background: #1c2c26; color: #fff; padding: .9rem var(--gap) 1.1rem; }
+legend { float: left; grid-column: 1 / -1; font-weight: 700; margin-bottom: .3rem; }
+.stains label { position: relative; cursor: pointer; padding-top: 62px; font-size: .875rem; line-height: 1.15; }
+.stains label::before { content: ""; position: absolute; inset: 0 0 auto; height: 56px; background: url(img/swatch-bare.webp) 50% 50% / cover; transition: translate .15s; }
+.b-natural::before { background-image: url(img/swatch-natural.webp) !important; } .b-honey::before { background-image: url(img/swatch-honey.webp) !important; } .b-chestnut::before { background-image: url(img/swatch-chestnut.webp) !important; } .b-walnut::before { background-image: url(img/swatch-walnut.webp) !important; }
+.stains input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.stains { position: relative; } .stains:not(.gliding) label:has(:checked)::before { box-shadow: 0 0 0 3px #1c2c26, 0 0 0 6px #fff; }
+.mark { position: absolute; z-index: 1; inset: 0; background: #fff; visibility: hidden; pointer-events: none; } .gliding .mark { visibility: visible; }   /* the frame while it slides to the next board */
+ .stains label:has(:checked) { font-weight: 700; } .stains label:hover::before { translate: 0 -2px; }
+.stains label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 4px; }
+.fine { background: #1c2c26; color: #c9d6cf; font-size: .9375rem; padding: 0 var(--gap) 1.1rem; }
+
+/* ---------- the rest ---------- */
+section:not(.room) { padding: clamp(3rem, 7vw, 5.6rem) var(--gap); }
+h2 { font-size: clamp(2rem, 8.4vw, 3.4rem); }
+.known { display: grid; gap: 2rem; } .score { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; font-size: 1.1875rem; line-height: 1.25; } .score strong { font-size: clamp(5rem, 25vw, 9rem); font-stretch: 78%; font-weight: 750; line-height: .8; letter-spacing: -.04em; color: var(--red); }
+.known ul { margin-top: 1rem; font-size: 1.25rem; } .known li { padding: .35rem 0; }
+.work { background: #24382f; color: #fff; } .work dl { display: grid; gap: 2rem; margin-top: 1.6rem; } .work dt { font-size: clamp(2.8rem, 13vw, 5.4rem); color: #e2bd8d; } .work dd { margin-top: .6rem; font-size: 1.1875rem; max-width: 30ch; }
+.number { display: block; width: fit-content; min-height: 44px; margin: .6rem 0 .9rem; font-size: min(13.6vw, 8.2rem); color: var(--red); text-decoration: none; white-space: nowrap; } .number:hover { color: var(--ink); }
+.contact { display: grid; gap: 2rem; } .contact p { max-width: 38ch; font-size: 1.125rem; }
+.hours { font-size: 1.1875rem; } .hours div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding: .4rem 0; max-width: 27rem; } .hours dt { font-weight: 700; }
+footer { background: #1c2c26; color: #c9d6cf; padding: 1.6rem var(--gap); font-size: .9375rem; } footer p { max-width: 70ch; }
+
+@media (min-width: 640px) { .work dl { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+/* floor cuts beside the two services, from pictures already loaded */
+.cut { display: block; height: clamp(9rem, 38vw, 15rem); margin-bottom: 1.1rem; background: url(img/tall-natural.webp) 50% 92% / 150%; }
+.half { background: linear-gradient(#fff, #fff) 50% 0 / 3px 100% no-repeat, url(img/tall-worn.webp) 78% 64% / 220% no-repeat; position: relative; }
+.half::after { content: ""; position: absolute; inset: 0 0 0 50%; background: url(img/tall-honey.webp) 100% 78% / 400% no-repeat; border-left: 3px solid #fff; }
+/* ---------- computers: words on the wall, boards laid along the bottom ---------- */
+@media (min-width: 900px) {
+  .floor { aspect-ratio: auto; height: clamp(24rem, calc(100vh - 22.5rem), 39vw); } .floor::after { height: 14%; }
+  .say { padding-bottom: .9rem; } h1 { font-size: clamp(3.2rem, 5.6vw, 6.6rem); } .say p { max-width: none; font-size: 1.25rem; }
+  .sander { width: 13%; } .cut { background-image: url(img/wide-natural.webp); } .half { background-image: linear-gradient(#fff, #fff), url(img/wide-worn.webp); } .half::after { background-image: url(img/wide-honey.webp); }
+  .known { grid-template-columns: 1fr 1.4fr; align-items: center; } .contact { grid-template-columns: 1.6fr 1fr; align-items: end; column-gap: 5rem; } .number { font-size: min(9vw, 8.6rem); }
+}
+@media (min-width: 1200px) {
+  .stains { grid-template-columns: auto repeat(5, 1fr); gap: 1rem; align-items: center; } legend { grid-column: 1; margin: 0 1rem 0 0; white-space: nowrap; } .stains label { padding: 0 0 0 104px; min-height: 56px; display: flex; align-items: center; font-size: 1rem; } .stains label::before { width: 92px; inset: 0 auto auto 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

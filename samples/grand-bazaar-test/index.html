@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grand Bazaar Canton Village (sample page by NorthPine Studios)</title>
+  <meta name="description" content="Sample page by NorthPine Studios. Not the official website of Grand Bazaar Canton Village.">
+  <!-- SAMPLE ONLY: keeps search engines from listing it. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3bd45">
+  <link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Raise the number after changing style.css or site.js, so browsers do not use an old saved copy. -->
+  <link rel="stylesheet" href="style.css?v=10">
+  <script>document.documentElement.className = 'js'</script>
+</head>
+<body>
+  <!-- SAMPLE ONLY: delete this banner once the owner approves the page. -->
+  <p class="sample-note">Sample by NorthPine Studios, not the official website.</p>
+
+  <!-- Where every fact came from is in ../SOURCES.md. -->
+  <header class="hero">
+    <div class="intro">
+      <h1>Grand Bazaar <span>Canton Village</span></h1>
+      <p class="lead">Antiques, vintage, art, collectibles, clothing, home decor and handmade items from over 20 dealers, all in one shop.</p>
+      <p class="when"><strong>Wednesday to Sunday, 11 to 5</strong><br>220 Albany Turnpike, Canton</p>
+      <p class="buttons">
+        <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Grand+Bazaar+220+Albany+Turnpike+Canton+CT+06019">Get directions</a>
+        <a class="button plain" href="tel:+18607640319">Call the shop</a>
+      </p>
+    </div>
+
+    <!-- The hunt. The shelves are a 3D drawing. Six things are their own see-through pictures laid on top, so they can lift out. -->
+    <div class="hunt">
+      <div class="shelf">
+        <picture>
+          <source media="(min-width: 48em)" srcset="img/wide-base.webp" width="1900" height="1482">
+          <img class="cabinet" src="img/tall-base.webp" width="1200" height="1451" alt="Drawing of a plum cabinet packed with old suitcases, books, quilts, a radio, blue and white china and glass bottles" fetchpriority="high">
+        </picture>
+        <button class="find" type="button" data-name="clock" data-kind="Antiques" aria-label="Clock" style="--wx:26.62%;--wy:84.04%;--ww:18.1%;--wh:14.1%;--tx:9.23%;--ty:85.86%;--tw:23.85%;--th:12.46%">
+          <picture><source media="(min-width: 48em)" srcset="img/wide-clock.webp"><img src="img/tall-clock.webp" alt=""></picture>
+          <span class="tag">Antiques</span>
+        </button>
+        <button class="find" type="button" data-name="hat" data-kind="Clothing" aria-label="Hat" style="--wx:73.36%;--wy:28.59%;--ww:14.94%;--wh:9.47%;--tx:65.4%;--ty:40.1%;--tw:19.31%;--th:8.48%">
+          <picture><source media="(min-width: 48em)" srcset="img/wide-hat.webp"><img src="img/tall-hat.webp" alt=""></picture>
+          <span class="tag">Clothing</span>
+        </button>
+        <button class="find" type="button" data-name="telephone" data-kind="Vintage" aria-label="Telephone" style="--wx:54.59%;--wy:60.42%;--ww:14.05%;--wh:12.7%;--tx:72.23%;--ty:86.89%;--tw:18.12%;--th:11.75%">
+          <picture><source media="(min-width: 48em)" srcset="img/wide-telephone.webp"><img src="img/tall-telephone.webp" alt=""></picture>
+          <span class="tag">Vintage</span>
+        </button>
+        <button class="find" type="button" data-name="bear" data-kind="Handmade" aria-label="Bear" style="--wx:53.78%;--wy:29.06%;--ww:11.94%;--wh:19.37%;--tx:39.26%;--ty:60.86%;--tw:15.41%;--th:17.24%">
+          <picture><source media="(min-width: 48em)" srcset="img/wide-bear.webp"><img src="img/tall-bear.webp" alt=""></picture>
+          <span class="tag">Handmade</span>
+        </button>
+        <button class="find" type="button" data-name="lamp" data-kind="Home decor" aria-label="Lamp" style="--wx:5.39%;--wy:74.94%;--ww:13.03%;--wh:23.2%;--tx:6.94%;--ty:37.24%;--tw:16.75%;--th:19.58%">
+          <picture><source media="(min-width: 48em)" srcset="img/wide-lamp.webp"><img src="img/tall-lamp.webp" alt=""></picture>
+          <span class="tag">Home decor</span>
+        </button>
+        <button class="find" type="button" data-name="painting" data-kind="Art" aria-label="Painting" style="--wx:6.05%;--wy:54.69%;--ww:17.52%;--wh:17.76%;--tx:44.65%;--ty:21.27%;--tw:22.56%;--th:15.21%">
+          <picture><source media="(min-width: 48em)" srcset="img/wide-painting.webp"><img src="img/tall-painting.webp" alt=""></picture>
+          <span class="tag">Art</span>
+        </button>
+      </div>
+      <div class="clue">
+        <p class="ask" role="status">Six things to find. Tap the <b>clock</b>.</p>
+        <button class="help" type="button">Show me</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="visit" aria-labelledby="visit">
+      <div class="facts">
+        <h2 id="visit">Come and look around</h2>
+        <table>
+          <tr><th scope="row">Wednesday to Sunday</th><td>11 AM to 5 PM</td></tr>
+          <tr><th scope="row">Monday, Tuesday</th><td>Closed</td></tr>
+        </table>
+        <address>
+          Canton Village<br>
+          220 Albany Turnpike, Unit 4E<br>
+          Canton, CT 06019
+        </address>
+        <ul class="links">
+          <li><a href="tel:+18607640319">860-764-0319</a></li>
+          <li><a href="mailto:grandbazaarcv@outlook.com">grandbazaarcv@outlook.com</a></li>
+          <li><a href="https://www.facebook.com/p/Grand-Bazaar-Canton-Village-100057505837672/">Facebook</a></li>
+        </ul>
+      </div>
+      <!-- Stef is sprucing up the front of the building. Swap this box for that photo. -->
+      <div class="photo-slot"><p>Your new storefront photo goes here</p></div>
+    </section>
+
+    <!-- Instagram's own embed of one public post, nothing is copied. If the shop deletes the post it breaks here,
+         so check it now and then. Stef has new videos coming after January 1: swap the link then. -->
+    <section class="insta" aria-labelledby="photos">
+      <div>
+        <h2 id="photos">New finds on Instagram</h2>
+        <p>See what has just come into the shop.</p>
+        <p><a class="button" href="https://www.instagram.com/grand_bazaar_canton_village/">Open our Instagram</a></p>
+      </div>
+      <!-- A grey outline of a post shows until Instagram has really loaded, then fades into it. -->
+      <div class="reel"><iframe src="https://www.instagram.com/reel/DgbufY-BXo9/embed/" title="Instagram post: vintage coats" loading="lazy" onload="this.parentNode.classList.add('in')"></iframe></div>
+    </section>
+
+    <section class="sell" aria-labelledby="sell">
+      <div>
+        <h2 id="sell">Sell at Grand Bazaar</h2>
+        <p>We have a couple of spaces open for dealers. Do you sell antiques, vintage or things you make? Ask us about a booth or a porch pop-up.</p>
+        <p><a class="button" href="mailto:grandbazaarcv@outlook.com">Email about a space</a></p>
+      </div>
+      <div class="free"><img src="img/empty-base.webp" width="1500" height="435" loading="lazy" alt="Drawing of a cabinet with candlesticks on one shelf and nothing on the other"><p>Your things here</p></div>
+    </section>
+
+    <!-- Stays at the bottom of the screen on phones, once you are past the shelves. -->
+    <p class="call-bar"><a href="tel:+18607640319">Call</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Grand+Bazaar+220+Albany+Turnpike+Canton+CT+06019">Directions</a></p>
+  </main>
+
+  <footer>Sample page by NorthPine Studios. The shelves are a 3D drawing, not items for sale. Shop details come from the owner, Grand Bazaar's public pages and the Avon Canton Chamber listing, December 2026.</footer>
+  <script src="site.js?v=10" defer></script>
+</body>
+</html>
