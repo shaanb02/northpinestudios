@@ -4,6 +4,36 @@ const $ = s => document.querySelector(s);
 const floor = $('.floor'), canvas = $('canvas'), pen = canvas.getContext('2d'), sander = $('.sander'), hint = $('.hint'), all = $('.all'), worn = $('.worn img');
 let strokes = [], last = null, touched = false, W, H, cells;
 
+// The highlight slides to the new choice: its front edge leaves first and the back edge catches up.
+// CSS alone already marks the choice, so this only draws the trip. corners(label) lists the outline as [x, y] points.
+function glider(box, corners) {
+  const mark = document.createElement('i'); mark.className = 'mark'; mark.setAttribute('aria-hidden', 'true'); box.append(mark);
+  const chosen = () => box.querySelector('input:checked').parentNode, out = x => 1 - (1 - x) ** 3, part = (t, a, b) => out(Math.min(1, Math.max(0, (t - a) / (b - a))));
+  let last = chosen(), trip;
+  return () => {
+    const to = chosen(); if (to === last || calm) { last = to; return; }
+    const o = mark.getBoundingClientRect(), place = l => corners(l).map(p => [p[0] - o.left, p[1] - o.top]);
+    // Tapped again on the way? Start from where the highlight is now.
+    const mid = trip && [...getComputedStyle(mark).clipPath.matchAll(/(-?[\d.]+)px (-?[\d.]+)px/g)].map(m => [+m[1], +m[2]]);
+    const b = place(to), a = mid && mid.length === b.length ? mid : place(last); last = to; if (trip) trip.cancel();
+    const center = (s, k) => s.reduce((n, p) => n + p[k], 0) / s.length, d = [0, 1].map(k => center(b, k) - center(a, k));
+    const k = Math.abs(d[0]) > Math.abs(d[1]) ? 0 : 1, front = b.map(p => (p[k] - center(b, k)) * d[k] > 0);
+    const frames = Array.from({ length: 17 }, (_, n) => {
+      const t = n / 16, lead = part(t, 0, .7), tail = part(t, .25, 1);
+      return { clipPath: `polygon(${b.map((p, i) => { const e = front[i] ? lead : tail; return [0, 1].map(q => (a[i][q] + (p[q] - a[i][q]) * e).toFixed(1) + 'px').join(' '); }).join()})` };
+    });
+    box.classList.add('gliding'); const mine = trip = mark.animate(frames, 320);
+    trip.onfinish = () => { if (trip === mine) { trip = null; box.classList.remove('gliding'); } };
+  };
+}
+
+// The white frame: around the outside one way, then around the inside the other way, which leaves the middle open.
+const slide = glider($('.stains'), label => {
+  const r = label.getBoundingClientRect(), s = getComputedStyle(label, '::before'), w = parseFloat(s.width), h = parseFloat(s.height), x = r.left, y = r.top + (parseFloat(s.translate.split(' ')[1]) || 0);
+  const o = [x - 6, y - 6, x + w + 6, y + h + 6], i = [x - 3, y - 3, x + w + 3, y + h + 3];
+  return [[o[0], o[1]], [o[2], o[1]], [o[2], o[3]], [o[0], o[3]], [o[0], o[1]], [i[0], i[1]], [i[0], i[3]], [i[2], i[3]], [i[2], i[1]], [i[0], i[1]]];
+});
+
 // Things further back in the room look smaller, so the sander and its path shrink toward the wall.
 const size = y => 0.45 + 0.75 * Math.max(0, y - 0.3);
 const start = { x: .3, y: .72 };
@@ -35,7 +65,7 @@ function rub(a, b, replay) {
   if (cells.size > 72) finish();                          // three quarters done: finish the rest for them
 }
 function finish() { floor.classList.add('done'); hint.hidden = true; all.textContent = 'Start over'; }
-function restart() { strokes = []; last = null; pen.clearRect(0, 0, W, H); floor.classList.remove('done'); $('#bare').checked = true; all.textContent = 'Sand it all'; hint.hidden = false; paint(); }
+function restart() { strokes = []; last = null; pen.clearRect(0, 0, W, H); floor.classList.remove('done'); $('#bare').checked = true; slide(); all.textContent = 'Sand it all'; hint.hidden = false; paint(); }
 const at = e => { const b = canvas.getBoundingClientRect(); return { x: (e.clientX - b.left) / b.width, y: Math.max(.36, (e.clientY - b.top) / b.height) }; };
 
 canvas.addEventListener('pointermove', e => {
@@ -45,7 +75,7 @@ canvas.addEventListener('pointermove', e => {
 canvas.addEventListener('pointerdown', e => { touched = true; const p = at(e); rub(p, p); last = p; place(p); });
 for (const e of ['pointerup', 'pointercancel', 'pointerleave']) canvas.addEventListener(e, () => { last = null; });
 all.addEventListener('click', () => { touched = true; floor.classList.contains('done') ? restart() : finish(); });
-document.querySelectorAll('.stains input').forEach(i => i.addEventListener('change', () => { touched = true; finish(); }));
+document.querySelectorAll('.stains input').forEach(i => i.addEventListener('change', () => { touched = true; slide(); finish(); }));
 new ResizeObserver(() => { if (floor.clientWidth !== W || floor.clientHeight !== H) paint(); }).observe(floor);
 
 // One short pass by itself, so visitors see what the sander does.

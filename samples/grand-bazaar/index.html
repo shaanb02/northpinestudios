@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#f3bd45">
   <link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Raise the number after changing style.css or site.js, so browsers do not use an old saved copy. -->
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <script>document.documentElement.className = 'js'</script>
 </head>
 <body>
@@ -99,7 +99,8 @@
         <p>See what has just come into the shop.</p>
         <p><a class="button" href="https://www.instagram.com/grand_bazaar_canton_village/">Open our Instagram</a></p>
       </div>
-      <iframe src="https://www.instagram.com/reel/DgbufY-BXo9/embed/" title="Instagram post: vintage coats" loading="lazy"></iframe>
+      <!-- A grey outline of a post shows until Instagram has really loaded, then fades into it. -->
+      <div class="reel"><iframe src="https://www.instagram.com/reel/DgbufY-BXo9/embed/" title="Instagram post: vintage coats" loading="lazy" onload="this.parentNode.classList.add('in')"></iframe></div>
     </section>
 
     <section class="sell" aria-labelledby="sell">
@@ -116,6 +117,6 @@
   </main>
 
   <footer>Sample page by NorthPine Studios. The shelves are a 3D drawing, not items for sale. Shop details come from the owner, Grand Bazaar's public pages and the Avon Canton Chamber listing, December 2026.</footer>
-  <script src="site.js?v=9" defer></script>
+  <script src="site.js?v=10" defer></script>
 </body>
 </html>

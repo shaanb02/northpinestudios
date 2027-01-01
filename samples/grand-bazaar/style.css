@@ -35,20 +35,26 @@ h1 span { display: block; margin-top: .3em; font-size: .44em; }
 .help { flex: none; min-height: 2.75rem; padding: .4rem .9rem; border: 2px solid #fff; border-radius: .3rem; background: none; color: #fff; font: 700 1rem/1.2 Familjen, sans-serif; cursor: pointer; }
 .clue :focus-visible { outline-color: var(--marigold); }
 .shelf:has(.now) :is(.cabinet, .find:not(.now) img) { filter: brightness(.62) saturate(.8); }   /* the shelves dim while one thing is out */
-.shelf:has(.now) .find:not(.now) .tag { visibility: hidden; }
+.shelf:has(.now) .find:not(.now) .tag { opacity: 0; }
 .hero { overflow-x: clip; }
 .find.now { z-index: 2; }
 .find.now img { transform: translateY(-12%) scale(1.55) rotate(-5deg); }
-.find.now .tag { font-size: 1.125rem; transform: translate(-50%, 45%) rotate(-2deg); }
+.find.now .tag { transform: translate(-50%, 45%) rotate(-2deg) scale(1.29); }
 @media (prefers-reduced-motion: no-preference) {
-  .find img { transition: transform .5s cubic-bezier(.3, 1.7, .5, 1), filter .3s; }
+  .find { transition: z-index 0s .35s; }            /* stays in front until it is back on its shelf */
+  .find.now { transition: none; }
+  .find img { transition: transform .4s cubic-bezier(.3, 1.6, .5, 1), filter .3s; }
+  .tag { transition: transform .3s cubic-bezier(.3, 1.2, .5, 1), opacity .2s; }
   .cabinet { transition: filter .3s; }
-  .find.now .tag { animation: stick .35s .12s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+  .find.first .tag { animation: grow .35s .08s cubic-bezier(.3, 1.4, .5, 1) backwards; }
   .find.hint img { animation: wiggle .5s 3; }
+  .reel iframe { transition: opacity .3s; }
+  .js .reel:not(.in)::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, #fffc 50%, transparent 65%); transform: translateX(-100%); animation: shine 1.4s 12; }   /* stops by itself if Instagram never answers */
   @media (hover: hover) { .find:not(.now):hover img { transform: translateY(-2%) scale(1.05); } }
 }
 @media (prefers-reduced-motion: reduce) { .find.hint { outline: 4px solid #fff; outline-offset: 4px; } }
-@keyframes stick { from { transform: translate(-50%, 45%) rotate(-14deg) scale(0); } }
+@keyframes grow { from { transform: translate(-50%, -130%) rotate(-10deg) scale(0); } }   /* the label comes out of the middle of the thing */
+@keyframes shine { to { transform: translateX(100%); } }
 @keyframes wiggle { 25% { transform: rotate(-7deg) scale(1.1); } 75% { transform: rotate(7deg) scale(1.1); } }
 
 /* the rest */
@@ -63,7 +69,11 @@ address { font-style: normal; }
 .photo-slot { display: grid; place-items: center; min-height: 15rem; padding: 1.5rem; background: var(--egg); border: 1rem solid var(--plum); text-align: center; }
 .insta { display: grid; gap: 1.6rem; padding: 3.2rem var(--side); background: var(--egg); }
 .insta p { margin: 1rem 0; max-width: 28em; }
-.insta iframe { width: 100%; max-width: 25rem; height: calc(min(100vw - 2 * var(--side), 25rem) * 1.25 + 54px); border: 0; background: #fff; justify-self: center; }
+.reel { position: relative; width: 100%; max-width: 25rem; height: calc(min(100vw - 2 * var(--side), 25rem) * 1.25 + 54px); justify-self: center; overflow: hidden; background: #fff; }
+.reel iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* outline of a post: round picture, name, photo */
+.js .reel:not(.in) { background: radial-gradient(circle, #dbe9e6 16px, transparent 17px) 10px 11px / 32px 32px no-repeat, linear-gradient(#dbe9e6, #dbe9e6) 54px 21px / 42% 12px no-repeat, linear-gradient(#dbe9e6, #dbe9e6) 0 54px / 100% calc(100% - 108px) no-repeat, #fff; }
+.js .reel:not(.in) iframe { opacity: 0; }
 .sell { display: grid; gap: 2rem; padding: 3.2rem var(--side) 3.6rem; }
 .sell p { margin: 1rem 0; max-width: 32em; }
 .free { position: relative; }

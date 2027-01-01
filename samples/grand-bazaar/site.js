@@ -6,7 +6,8 @@ let back;                                  // timer that puts the lifted thing b
 
 function found(f) {
   clearTimeout(back);
-  finds.forEach(o => o.classList.remove('now', 'hint'));   // the last one goes back on its shelf
+  finds.forEach(o => o.classList.remove('now', 'hint', 'first'));   // the last one goes back on its shelf
+  if (!f.classList.contains('found')) f.classList.add('first');     // only a new find grows its label
   f.classList.add('found', 'now');
   back = setTimeout(() => f.classList.remove('now'), 2200);
   f.setAttribute('aria-label', `${f.dataset.name}, found. ${f.dataset.kind}`);
@@ -22,7 +23,7 @@ document.querySelector('.shelf').addEventListener('click', () => { const n = nex
 help.addEventListener('click', () => {
   const n = next();
   if (!n) {   // start over
-    finds.forEach(f => { f.classList.remove('found', 'now'); f.setAttribute('aria-label', f.dataset.name); });
+    finds.forEach(f => { f.classList.remove('found', 'now', 'first'); f.setAttribute('aria-label', f.dataset.name); });
     help.textContent = 'Show me'; return say('Six things to find. Tap the ', next().dataset.name, '.');
   }
   n.classList.remove('hint'); void n.offsetWidth; n.classList.add('hint');   // reading the width restarts the wiggle
