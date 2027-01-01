@@ -9,7 +9,7 @@
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <link rel="preload" href="fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#call">Skip to phone and hours</a>
@@ -29,13 +29,14 @@
     <picture class="light l-bedroom"><source media="(min-width: 900px)" srcset="img/wide-bedroom.webp"><img src="img/tall-bedroom.webp" width="880" height="1000" alt=""></picture>
     <picture class="light l-basement"><source media="(min-width: 900px)" srcset="img/wide-basement.webp"><img src="img/tall-basement.webp" width="880" height="1000" alt=""></picture>
   </div>
-  <fieldset class="panel">
-    <legend>Breaker panel</legend>
+  <!-- A plain box, not a fieldset: Safari leaves a gap behind a fieldset title when the box is a grid. -->
+  <div class="panel" role="group" aria-labelledby="pick">
+    <p class="legend" id="pick">Breaker panel</p>
     <label><input type="checkbox" id="bedroom"><i></i><b>Upstairs</b><q>Installed all our lighting fixtures and ceiling fans. Everything looks great.</q><small>Mary V., new home</small></label>
     <label><input type="checkbox" id="kitchen" checked><i></i><b>Kitchen</b><q>They completely rewired my kitchen and basement, highly recommend.</q><small>Andy R.</small></label>
     <label><input type="checkbox" id="living"><i></i><b>Living room</b><q>He is organized, prompt and respectful.</q><small>Periwinkle Moon Jar</small></label>
     <label><input type="checkbox" id="basement"><i></i><b>Basement</b><q>They installed a new electric panel plus a new meter. Nice and neat work.</q><small>krzy M.</small></label>
-  </fieldset>
+  </div>
 </section>
 
 <section class="price">

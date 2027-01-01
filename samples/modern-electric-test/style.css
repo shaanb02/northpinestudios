@@ -27,7 +27,7 @@ h1 { font-size: clamp(2.5rem, 11.6vw, 3.6rem); } .say p { margin-top: .6rem; fon
 .hero:has(#kitchen:checked) .l-kitchen, .hero:has(#living:checked) .l-living, .hero:has(#bedroom:checked) .l-bedroom, .hero:has(#basement:checked) .l-basement { opacity: 1; animation: on .7s; }
 
 .panel { min-width: 0; background: linear-gradient(#d3d9de, #b9c2c9); color: #1b2540; padding: .5rem var(--gap) 1.3rem; }
-legend { float: left; width: 100%; font-weight: 650; padding: .5rem 0 .35rem; }
+.legend { float: left; width: 100%; font-weight: 650; padding: .5rem 0 .35rem; }
 .panel label { position: relative; clear: both; display: grid; grid-template-columns: 86px minmax(0, 1fr); overflow-wrap: anywhere; column-gap: 1rem; align-items: center; min-height: 58px; padding: .4rem 0; cursor: pointer; }
 .panel input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 /* the breaker: a black body with a handle that slides across, orange window when on */
@@ -63,7 +63,7 @@ footer { background: #131b31; color: #cdd5e8; padding: 1.6rem var(--gap); font-s
 
 /* phones: the house stays in view while the breakers scroll under it, so each flip can be seen */
 @media (max-width: 599px) and (min-height: 600px) { .house { position: sticky; top: 0; z-index: 2; } }
-@media (min-width: 600px) and (max-width: 899px) { .panel { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; align-items: start; } legend { grid-column: 1 / -1; } }
+@media (min-width: 600px) and (max-width: 899px) { .panel { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; align-items: start; } .legend { grid-column: 1 / -1; } }
 /* ---------- computers: the evening fills the screen, the panel hangs under the headline ---------- */
 @media (min-width: 900px) {
   .hero { display: grid; grid-template: auto auto 1fr / minmax(22rem, 38%) 1fr; min-height: max(44rem, calc(100vh - 2.2rem)); }

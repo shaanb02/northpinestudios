@@ -9,7 +9,7 @@
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#call">Skip to phone and hours</a>
@@ -34,14 +34,15 @@
     <p class="hint" hidden>Rub the floor to sand it</p>
     <button class="all" type="button" hidden>Sand it all</button>
   </div>
-  <fieldset class="stains">
-    <legend>Then try a finish</legend>
+  <!-- A plain box, not a fieldset: Safari leaves a gap behind a fieldset title when the box is a grid. -->
+  <div class="stains" role="radiogroup" aria-labelledby="pick">
+    <p class="legend" id="pick">Then try a finish</p>
     <label class="b-bare"><input type="radio" name="f" id="bare" checked><span>Just sanded</span></label>
     <label class="b-natural"><input type="radio" name="f" id="natural"><span>Natural</span></label>
     <label class="b-honey"><input type="radio" name="f" id="honey"><span>Honey</span></label>
     <label class="b-chestnut"><input type="radio" name="f" id="chestnut"><span>Cherry</span></label>
     <label class="b-walnut"><input type="radio" name="f" id="walnut"><span>Walnut</span></label>
-  </fieldset>
+  </div>
   <p class="fine">Computer-made pictures. Ask to see real samples.</p>
 </section>
 

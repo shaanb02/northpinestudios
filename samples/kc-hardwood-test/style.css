@@ -35,7 +35,7 @@ canvas { touch-action: pan-y; cursor: grab; transition: opacity .7s; } .done can
 
 /* sample boards: strips cut from the same pictures */
 .stains { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.6rem, 1fr)); gap: 5px; min-width: 0; background: #1c2c26; color: #fff; padding: .9rem var(--gap) 1.1rem; }
-legend { float: left; grid-column: 1 / -1; font-weight: 700; margin-bottom: .3rem; }
+.legend { float: left; grid-column: 1 / -1; font-weight: 700; margin-bottom: .3rem; }
 .stains label { position: relative; cursor: pointer; padding-top: 62px; font-size: .875rem; line-height: 1.15; }
 .stains label::before { content: ""; position: absolute; inset: 0 0 auto; height: 56px; background: url(img/swatch-bare.webp) 50% 50% / cover; transition: translate .15s; }
 .b-natural::before { background-image: url(img/swatch-natural.webp) !important; } .b-honey::before { background-image: url(img/swatch-honey.webp) !important; } .b-chestnut::before { background-image: url(img/swatch-chestnut.webp) !important; } .b-walnut::before { background-image: url(img/swatch-walnut.webp) !important; }
@@ -70,6 +70,6 @@ footer { background: #1c2c26; color: #c9d6cf; padding: 1.6rem var(--gap); font-s
   .known { grid-template-columns: 1fr 1.4fr; align-items: center; } .contact { grid-template-columns: 1.6fr 1fr; align-items: end; column-gap: 5rem; } .number { font-size: min(9vw, 8.6rem); }
 }
 @media (min-width: 1200px) {
-  .stains { grid-template-columns: auto repeat(5, 1fr); gap: 1rem; align-items: center; } legend { grid-column: 1; margin: 0 1rem 0 0; white-space: nowrap; } .stains label { padding: 0 0 0 104px; min-height: 56px; display: flex; align-items: center; font-size: 1rem; } .stains label::before { width: 92px; inset: 0 auto auto 0; }
+  .stains { grid-template-columns: auto repeat(5, 1fr); gap: 1rem; align-items: center; } .legend { grid-column: 1; margin: 0 1rem 0 0; white-space: nowrap; } .stains label { padding: 0 0 0 104px; min-height: 56px; display: flex; align-items: center; font-size: 1rem; } .stains label::before { width: 92px; inset: 0 auto auto 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
