@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>NorthPine Studios | Websites for local businesses in Farmington, CT</title>
 <meta name="description" content="Simple websites for shops and services around Farmington and Unionville, CT. See a free sample page before you decide anything.">
 <meta property="og:title" content="NorthPine Studios">
 <meta property="og:description" content="Simple websites for local businesses around Farmington and Unionville, CT.">
 <meta property="og:image" content="https://shaanb02.github.io/northpinestudios/img/share.png">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20270101">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -20,8 +21,9 @@
     NorthPine Studios
   </a>
   <nav aria-label="Main">
-    <a href="#how">How it works</a>
-    <a href="#apps">My apps</a>
+    <a href="#how">Websites</a>
+    <a href="#videos">Videos</a>
+    <a href="#apps">Apps</a>
     <a href="#next">Sockwise</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -38,7 +40,7 @@
 
     <div class="demo">
       <!-- The two buttons switch which phone screen is shown (see script.js) -->
-      <div class="switch" role="group" aria-label="Compare an old site and a new one">
+      <div class="switch" data-on="new" role="group" aria-label="Compare an old site and a new one">
         <button type="button" data-show="old" aria-pressed="false">Old site</button>
         <button type="button" data-show="new" aria-pressed="true">New site</button>
       </div>
@@ -74,13 +76,35 @@
   </section>
 
   <section class="wrap how" id="how">
-    <h2>How it works</h2>
+    <h2>How you get a website</h2>
     <ol>
       <li><h3>You tell me about your business</h3><p>A short email is enough. Your hours, what you do, and a photo or two if you have them.</p></li>
-      <li><h3>I make a sample page</h3><p>It's free, and it stays private between us. Tell me what you like and what you'd change.</p></li>
+      <li><h3>I make a sample page</h3><p>It's free, and this site doesn't link to it. Tell me what you like and what you'd change.</p></li>
       <li><h3>You decide</h3><p>If you want it, we agree on a price before any more work. If not, that's fine.</p></li>
     </ol>
     <p class="own"><strong>Your web address stays yours.</strong> It's registered in your name, so you can take your site anywhere, with or without me.</p>
+  </section>
+
+  <!-- Plain pictures that link to YouTube. Nothing from YouTube loads on this page, so nobody is tracked here. -->
+  <section class="videos" id="videos">
+    <div class="wrap">
+      <div class="v-text">
+        <h2>How it works, in 3D</h2>
+        <p>NorthPine also makes short videos that open up everyday things and show what's moving inside. Tap one to watch it on YouTube.</p>
+        <p class="follow"><a class="button" href="https://www.instagram.com/northpinestudios/">Follow on Instagram</a> <a class="button line" href="https://www.youtube.com/@NorthPineStudios">Follow on YouTube</a></p>
+      </div>
+      <ul class="covers">
+        <li><a href="https://www.youtube.com/shorts/ObmCuMmw__U">
+          <span class="cover"><img src="img/video-zipper.jpg" alt="" width="540" height="960" loading="lazy"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path d="M19 14.5v19L34.5 24z"/></svg></span>
+          <b>Why your zipper doesn't fall down</b><span class="secs">45 seconds<span class="hide">, opens YouTube</span></span></a></li>
+        <li><a href="https://www.youtube.com/shorts/Z7SKwh6exMw">
+          <span class="cover"><img src="img/video-pen.jpg" alt="" width="540" height="960" loading="lazy"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path d="M19 14.5v19L34.5 24z"/></svg></span>
+          <b>What turns inside your pen</b><span class="secs">44 seconds<span class="hide">, opens YouTube</span></span></a></li>
+        <li><a href="https://www.youtube.com/shorts/pCOj8Caliss">
+          <span class="cover"><img src="img/video-lock.jpg" alt="" width="540" height="960" loading="lazy"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24"/><path d="M19 14.5v19L34.5 24z"/></svg></span>
+          <b>A lock, built from one stick</b><span class="secs">36 seconds<span class="hide">, opens YouTube</span></span></a></li>
+      </ul>
+    </div>
   </section>
 
   <section class="apps" id="apps">
@@ -118,7 +142,7 @@
   </section>
 </main>
 
-<footer class="wrap"><p>NorthPine Studios, Farmington, Connecticut</p><p>This page has no cookies and no tracking.</p></footer>
-<script src="script.js"></script>
+<footer class="wrap"><p>NorthPine Studios, Farmington, Connecticut</p><p><a href="https://www.instagram.com/northpinestudios/">Instagram</a> <a href="https://www.youtube.com/@NorthPineStudios">YouTube</a></p><p>This page has no cookies and no tracking.</p></footer>
+<script src="script.js?v=20270101"></script>
 </body>
 </html>
